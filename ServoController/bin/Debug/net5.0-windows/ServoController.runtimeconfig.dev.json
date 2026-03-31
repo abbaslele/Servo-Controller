@@ -1,0 +1,9 @@
+{
+  "runtimeOptions": {
+    "additionalProbingPaths": [
+      "C:\\Users\\Abbas\\.dotnet\\store\\|arch|\\|tfm|",
+      "C:\\Users\\Abbas\\.nuget\\packages",
+      "C:\\Program Files\\DevExpress 23.2\\Components\\Offline Packages"
+    ]
+  }
+}
