@@ -490,13 +490,31 @@ namespace ServoController
 
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)
         {
-            _cts?.Cancel();
-            if (_serial != null && _serial.IsOpen)
+            var result = MessageBox.Show(
+        "Are you sure you want to close the application?",
+        "Exit Confirmation",
+        MessageBoxButtons.YesNo,
+        MessageBoxIcon.Question
+    );
+
+            if (result == DialogResult.Yes)
             {
-                _serial.WriteRegister(SLAVE_ID, ADDR_P2_10, SERVO_OFF);
-                _serial.Close();
-                _serial.Dispose();
+                btnStop_Click(null, null);
+                if (_serial != null && _serial.IsOpen)
+                {
+                    _serial.WriteRegister(SLAVE_ID, ADDR_P2_10, SERVO_OFF);
+                    _serial.Close();
+                    _serial.Dispose();
+                }
+
             }
+            if (result == DialogResult.No)
+            {
+                e.Cancel = true;  // Cancel closing if user clicks No
+                return;
+            }
+
+
         }
     }
 }

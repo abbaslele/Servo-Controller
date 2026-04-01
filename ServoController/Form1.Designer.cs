@@ -165,7 +165,7 @@
             this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 16.66667F));
             this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 8.333332F));
             this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 16.66667F));
-            this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 37F));
             this.tableLayoutPanel3.Controls.Add(this.lblStart, 1, 1);
             this.tableLayoutPanel3.Controls.Add(this.nudStart, 2, 1);
             this.tableLayoutPanel3.Controls.Add(this.lblEnd, 3, 1);
@@ -194,7 +194,7 @@
             this.lblStart.Location = new System.Drawing.Point(26, 20);
             this.lblStart.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
             this.lblStart.Name = "lblStart";
-            this.lblStart.Size = new System.Drawing.Size(70, 70);
+            this.lblStart.Size = new System.Drawing.Size(68, 70);
             this.lblStart.TabIndex = 0;
             this.lblStart.Text = "Start:";
             this.lblStart.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -202,7 +202,7 @@
             // nudStart
             // 
             this.nudStart.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.nudStart.Location = new System.Drawing.Point(108, 27);
+            this.nudStart.Location = new System.Drawing.Point(106, 27);
             this.nudStart.Margin = new System.Windows.Forms.Padding(6, 7, 6, 7);
             this.nudStart.Maximum = new decimal(new int[] {
             50,
@@ -210,7 +210,7 @@
             0,
             0});
             this.nudStart.Name = "nudStart";
-            this.nudStart.Size = new System.Drawing.Size(152, 39);
+            this.nudStart.Size = new System.Drawing.Size(149, 39);
             this.nudStart.TabIndex = 0;
             this.nudStart.Value = new decimal(new int[] {
             5,
@@ -222,10 +222,10 @@
             // 
             this.lblEnd.AutoSize = true;
             this.lblEnd.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblEnd.Location = new System.Drawing.Point(272, 20);
+            this.lblEnd.Location = new System.Drawing.Point(267, 20);
             this.lblEnd.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
             this.lblEnd.Name = "lblEnd";
-            this.lblEnd.Size = new System.Drawing.Size(70, 70);
+            this.lblEnd.Size = new System.Drawing.Size(68, 70);
             this.lblEnd.TabIndex = 1;
             this.lblEnd.Text = "End:";
             this.lblEnd.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -233,7 +233,7 @@
             // nudEnd
             // 
             this.nudEnd.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.nudEnd.Location = new System.Drawing.Point(354, 27);
+            this.nudEnd.Location = new System.Drawing.Point(347, 27);
             this.nudEnd.Margin = new System.Windows.Forms.Padding(6, 7, 6, 7);
             this.nudEnd.Maximum = new decimal(new int[] {
             200,
@@ -241,7 +241,7 @@
             0,
             0});
             this.nudEnd.Name = "nudEnd";
-            this.nudEnd.Size = new System.Drawing.Size(152, 39);
+            this.nudEnd.Size = new System.Drawing.Size(149, 39);
             this.nudEnd.TabIndex = 1;
             this.nudEnd.Value = new decimal(new int[] {
             120,
@@ -253,10 +253,10 @@
             // 
             this.lblStep.AutoSize = true;
             this.lblStep.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblStep.Location = new System.Drawing.Point(518, 20);
+            this.lblStep.Location = new System.Drawing.Point(508, 20);
             this.lblStep.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
             this.lblStep.Name = "lblStep";
-            this.lblStep.Size = new System.Drawing.Size(70, 70);
+            this.lblStep.Size = new System.Drawing.Size(68, 70);
             this.lblStep.TabIndex = 2;
             this.lblStep.Text = "Step:";
             this.lblStep.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -264,7 +264,7 @@
             // nudStep
             // 
             this.nudStep.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.nudStep.Location = new System.Drawing.Point(599, 25);
+            this.nudStep.Location = new System.Drawing.Point(587, 25);
             this.nudStep.Margin = new System.Windows.Forms.Padding(5);
             this.nudStep.Minimum = new decimal(new int[] {
             1,
@@ -272,7 +272,7 @@
             0,
             0});
             this.nudStep.Name = "nudStep";
-            this.nudStep.Size = new System.Drawing.Size(154, 39);
+            this.nudStep.Size = new System.Drawing.Size(151, 39);
             this.nudStep.TabIndex = 2;
             this.nudStep.Value = new decimal(new int[] {
             5,
@@ -284,10 +284,10 @@
             // 
             this.lblWait.AutoSize = true;
             this.lblWait.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblWait.Location = new System.Drawing.Point(764, 20);
+            this.lblWait.Location = new System.Drawing.Point(749, 20);
             this.lblWait.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
             this.lblWait.Name = "lblWait";
-            this.lblWait.Size = new System.Drawing.Size(70, 70);
+            this.lblWait.Size = new System.Drawing.Size(68, 70);
             this.lblWait.TabIndex = 3;
             this.lblWait.Text = "Wait (s):";
             this.lblWait.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -296,7 +296,7 @@
             // 
             this.nudWait.AutoSize = true;
             this.nudWait.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.nudWait.Location = new System.Drawing.Point(846, 27);
+            this.nudWait.Location = new System.Drawing.Point(829, 27);
             this.nudWait.Margin = new System.Windows.Forms.Padding(6, 7, 6, 7);
             this.nudWait.Maximum = new decimal(new int[] {
             60,
@@ -309,7 +309,7 @@
             0,
             0});
             this.nudWait.Name = "nudWait";
-            this.nudWait.Size = new System.Drawing.Size(152, 39);
+            this.nudWait.Size = new System.Drawing.Size(149, 39);
             this.nudWait.TabIndex = 3;
             this.nudWait.Value = new decimal(new int[] {
             3,
@@ -326,7 +326,7 @@
             this.btnStart.Location = new System.Drawing.Point(26, 97);
             this.btnStart.Margin = new System.Windows.Forms.Padding(6, 7, 6, 7);
             this.btnStart.Name = "btnStart";
-            this.btnStart.Size = new System.Drawing.Size(480, 56);
+            this.btnStart.Size = new System.Drawing.Size(470, 56);
             this.btnStart.TabIndex = 4;
             this.btnStart.Text = "Start Sequence";
             this.btnStart.UseVisualStyleBackColor = false;
@@ -338,10 +338,10 @@
             this.tableLayoutPanel3.SetColumnSpan(this.btnStop, 4);
             this.btnStop.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnStop.Enabled = false;
-            this.btnStop.Location = new System.Drawing.Point(518, 97);
+            this.btnStop.Location = new System.Drawing.Point(508, 97);
             this.btnStop.Margin = new System.Windows.Forms.Padding(6, 7, 6, 7);
             this.btnStop.Name = "btnStop";
-            this.btnStop.Size = new System.Drawing.Size(480, 56);
+            this.btnStop.Size = new System.Drawing.Size(470, 56);
             this.btnStop.TabIndex = 5;
             this.btnStop.Text = "Stop";
             this.btnStop.UseVisualStyleBackColor = false;
