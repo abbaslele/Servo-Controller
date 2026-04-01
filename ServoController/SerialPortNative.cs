@@ -423,5 +423,44 @@ namespace ServoController
         }
 
 
+        public bool ReadRegister(byte slaveId, ushort address, out ushort value)
+        {
+            value = 0;
+            try
+            {
+                // FC03 — read 1 register
+                // Response length = 5 + (1 register × 2 bytes) = 7 bytes
+                byte[] request = ModbusHelper.BuildReadHoldingRegisters(slaveId, address, 1);
+                byte[] response = SendReceive(request, 7);
+
+                if (response == null || response.Length < 7)
+                {
+                    Log("ReadRegister: no response or too short.");
+                    return false;
+                }
+
+                // Check for Modbus exception response
+                byte exCode;
+                if (ModbusHelper.IsException(response, out exCode))
+                {
+                    Log("ReadRegister Modbus Exception: " +
+                        ModbusHelper.GetExceptionDescription(exCode));
+                    return false;
+                }
+
+                // FC03 response layout:
+                // [0] SlaveID  [1] 0x03  [2] ByteCount(=2)
+                // [3] Hi       [4] Lo    [5] CRC_Lo  [6] CRC_Hi
+                value = (ushort)((response[3] << 8) | response[4]);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Log("ReadRegister error: " + ex.Message);
+                return false;
+            }
+        }
+
+
     }
 }

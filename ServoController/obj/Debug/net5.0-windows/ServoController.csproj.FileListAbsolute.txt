@@ -16,3 +16,5 @@ C:\Users\Abbas\source\repos\ServoController\ServoController\obj\Debug\net5.0-win
 C:\Users\Abbas\source\repos\ServoController\ServoController\obj\Debug\net5.0-windows\ServoController.pdb
 C:\Users\Abbas\source\repos\ServoController\ServoController\obj\Debug\net5.0-windows\ServoController.genruntimeconfig.cache
 C:\Users\Abbas\source\repos\ServoController\ServoController\obj\Debug\net5.0-windows\ServoController.csproj.AssemblyReference.cache
+C:\Users\Abbas\source\repos\ServoController\ServoController\bin\Debug\net5.0-windows\System.Windows.Forms.DataVisualization.dll
+C:\Users\Abbas\source\repos\ServoController\ServoController\obj\Debug\net5.0-windows\ServoController.csproj.CopyComplete
