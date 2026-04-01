@@ -37,6 +37,7 @@ namespace ServoController
         public Form1()
         {
             InitializeComponent();
+            ApplyDarkTheme();
             _logger = new SequenceLogger(true);
             BuildChart();
             PopulatePortNames();
@@ -486,6 +487,59 @@ namespace ServoController
             nudEnd.Enabled = connected;
             nudStep.Enabled = connected;
             nudWait.Enabled = connected;
+        }
+       
+        private void ApplyDarkTheme()
+        {
+            // Main form
+            this.BackColor = Color.FromArgb(30, 30, 30);
+            this.ForeColor = Color.White;
+
+            // GroupBoxes
+            grpConnection.BackColor = grpSequence.BackColor = grpStatus.BackColor =
+                grpLog.BackColor = grpChart.BackColor = Color.FromArgb(45, 45, 45);
+            grpConnection.ForeColor = grpSequence.ForeColor = grpStatus.ForeColor =
+                grpLog.ForeColor = grpChart.ForeColor = Color.White;
+
+            // Buttons
+            foreach (var btn in new[] { btnRefresh, btnConnect, btnStart, btnStop, btnClearLog })
+            {
+                btn.FlatStyle = FlatStyle.Flat;
+                btn.BackColor = Color.FromArgb(60, 60, 60);
+                btn.ForeColor = Color.White;
+                btn.FlatAppearance.BorderColor = Color.FromArgb(80, 80, 80); btn.FlatAppearance.MouseOverBackColor = Color.FromArgb(80, 80, 80);
+            }
+
+            // Labels
+            foreach (var lbl in new[] { lblPort, lblStart, lblEnd, lblStep, lblWait, lblStatus }) lbl.ForeColor = Color.LightGray;
+
+            // ComboBox
+            cmbPort.BackColor = Color.FromArgb(50, 50, 50);
+            cmbPort.ForeColor = Color.White;
+            cmbPort.FlatStyle = FlatStyle.Flat;
+
+            // NumericUpDowns
+            foreach (var nud in new[] { nudStart, nudEnd, nudStep, nudWait })
+            {
+                nud.BackColor = Color.FromArgb(50, 50, 50);
+                nud.ForeColor = Color.White;
+            }
+
+            // ProgressBar
+            progressBar.BackColor = Color.FromArgb(40, 40, 40);
+
+            // RichTextBox (Log)
+            txtLog.BackColor = Color.FromArgb(25, 25, 25);
+            txtLog.ForeColor = Color.LightGray;
+            txtLog.BorderStyle = BorderStyle.None;
+
+            // Chart panel
+            pnlChart.BackColor = Color.FromArgb(30, 30, 30);
+
+            // TableLayoutPanels
+            foreach (var tlp in new[] { tableLayoutPanel1, tableLayoutPanel2, tableLayoutPanel3,
+                                tableLayoutPanel4, tableLayoutPanel5 })
+                tlp.BackColor = Color.FromArgb(45, 45, 45);
         }
 
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)
