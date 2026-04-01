@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -47,6 +48,7 @@ namespace ServoController
             BuildChart();
             PopulatePortNames();
             AppendLog("Application started. Select COM port and click Connect.");
+            LoadSettings();
         }
 
         // ═══════════════════════════════════════════════════════
@@ -690,6 +692,7 @@ namespace ServoController
                     _serial.Dispose();
                 }
 
+                SaveSettings();
             }
             if (result == DialogResult.No)
             {
@@ -698,6 +701,55 @@ namespace ServoController
             }
 
 
+        }
+        
+        
+        // ═══════════════════════════════════════════════════════
+        // Settings
+        // ═══════════════════════════════════════════════════════
+
+
+        private void LoadSettings()
+        {
+            try
+            {
+                string path = Path.Combine(Application.UserAppDataPath, "settings.json");
+                if (File.Exists(path))
+                {
+                    string json = File.ReadAllText(path);
+                    var settings = System.Text.Json.JsonSerializer.Deserialize<AppSettings>(json);
+                    if (settings != null)
+                    {
+                        if (cmbPort.Items.Contains(settings.ComPort))
+                            cmbPort.SelectedItem = settings.ComPort;
+                        nudStart.Value = settings.StartTorque;
+                        nudEnd.Value = settings.EndTorque;
+                        nudStep.Value = settings.Step;
+                        nudWait.Value = settings.Wait;
+                    }
+                }
+            }
+            catch { }
+        }
+
+        private void SaveSettings()
+        {
+            try
+            {
+                var settings = new AppSettings
+                {
+                    ComPort = cmbPort.SelectedItem?.ToString() ?? "",
+                    StartTorque = nudStart.Value,
+                    EndTorque = nudEnd.Value,
+                    Step = nudStep.Value,
+                    Wait = nudWait.Value
+                };
+                string path = Path.Combine(Application.UserAppDataPath, "settings.json");
+                Directory.CreateDirectory(Path.GetDirectoryName(path));
+                string json = System.Text.Json.JsonSerializer.Serialize(settings, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
+                File.WriteAllText(path, json);
+            }
+            catch { }
         }
     }
 }
