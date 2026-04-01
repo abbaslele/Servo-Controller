@@ -29,6 +29,11 @@ namespace ServoController
         private Series _seriesActual;
         private DateTime _sequenceStartTime;
 
+        // ── Chart Tooltip ─────────────────────────────────────────
+        private Label _chartTooltipLabel;
+        private VerticalLineAnnotation _crosshairV;
+        private HorizontalLineAnnotation _crosshairH;
+
 
         // ── Data storage (for export / review) ──────────────────
         private readonly List<(double time, int commanded, int actual)> _chartData
