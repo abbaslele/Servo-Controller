@@ -129,7 +129,53 @@ namespace ServoController
             // ── Add to form ──────────────────────────────────────
             // Place the chart in a Panel you've added in designer (pnlChart)
             // OR just add directly to the form:
-            pnlChart.Controls.Add(_chart);   // assumes Panel named pnlChart
+            pnlChart.Controls.Add(_chart);
+            _chart.MouseMove += Chart_MouseMove;
+            _chart.MouseLeave += Chart_MouseLeave;
+
+            // ── Crosshair annotations ────────────────────────────────
+            _crosshairV = new VerticalLineAnnotation
+            {
+                AxisX = _chartArea.AxisX,
+                AllowMoving = false,
+                IsInfinitive = true,
+                ClipToChartArea = "main",
+                LineColor = Color.FromArgb(160, Color.Yellow),
+                LineDashStyle = ChartDashStyle.Dash,
+                LineWidth = 1,
+                Visible = false
+            };
+            _crosshairH = new HorizontalLineAnnotation
+            {
+                AxisX = _chartArea.AxisX,
+                AxisY = _chartArea.AxisY,
+                AllowMoving = false,
+                IsInfinitive = true,
+                ClipToChartArea = "main",
+                LineColor = Color.FromArgb(160, Color.Yellow),
+                LineDashStyle = ChartDashStyle.Dash,
+                LineWidth = 1,
+                Visible = false
+            };
+            _chart.Annotations.Add(_crosshairV);
+            _chart.Annotations.Add(_crosshairH);
+
+            // ── Tooltip floating label ───────────────────────────────
+            _chartTooltipLabel = new Label
+            {
+                AutoSize = true,
+                BackColor = Color.FromArgb(220, 20, 20, 20),
+                ForeColor = Color.LimeGreen,
+                Font = new Font("Consolas", 9f, FontStyle.Bold),
+                BorderStyle = BorderStyle.FixedSingle,
+                Padding = new Padding(6, 3, 6, 3),
+                Visible = false,
+                Text = ""
+            };
+
+            // Add label to pnlChart (safe — no Parent null issue)
+            pnlChart.Controls.Add(_chartTooltipLabel);
+            _chartTooltipLabel.BringToFront();
         }
 
         private static void StyleAxis(Axis axis, string title)
@@ -196,6 +242,84 @@ namespace ServoController
                 _chart.Invalidate();
             });
         }
+
+
+        // ═══════════════════════════════════════════════════════
+        //  CHART MouseMove and MouseLeave Handlers
+        // ═══════════════════════════════════════════════════════
+        private void Chart_MouseMove(object sender, MouseEventArgs e)
+        {
+            try
+            {
+                var result = _chart.HitTest(e.X, e.Y);
+
+                // Only show when cursor is inside the plot area
+                if (result.ChartArea == null)
+                {
+                    _chartTooltipLabel.Visible = false;
+                    _crosshairV.Visible = false;
+                    _crosshairH.Visible = false;
+                    return;
+                }
+
+                // ── Convert pixel → axis value ───────────────────
+                double xVal = _chartArea.AxisX.PixelPositionToValue(e.X);
+                double yVal = _chartArea.AxisY.PixelPositionToValue(e.Y);
+
+                // ── Snap to nearest data point ───────────────────
+                string snapInfo = "";
+                double snapThreshold = 1.0;
+
+                foreach (Series s in _chart.Series)
+                {
+                    foreach (DataPoint dp in s.Points)
+                    {
+                        double dx = Math.Abs(dp.XValue - xVal);
+                        double dy = Math.Abs(dp.YValues[0] - yVal);
+                        if (dx < snapThreshold && dy < snapThreshold)
+                        {
+                            snapInfo = $"\n● {s.Name}: ({dp.XValue:F2}, {dp.YValues[0]:F2})";
+                            xVal = dp.XValue;
+                            yVal = dp.YValues[0];
+                            break;
+                        }
+                    }
+                    if (snapInfo != "") break;
+                }
+
+                // ── Update crosshair position ────────────────────
+                _crosshairV.X = xVal;
+                _crosshairH.Y = yVal;
+                _crosshairV.Visible = true;
+                _crosshairH.Visible = true;
+
+                // ── Update label text ────────────────────────────
+                _chartTooltipLabel.Text = $"X: {xVal:F3}  Y: {yVal:F3}" + snapInfo;
+
+                // ── Position label near cursor, keep inside panel ─
+                int lx = e.X + 14;
+                int ly = e.Y - _chartTooltipLabel.Height - 6;
+
+                if (lx + _chartTooltipLabel.Width > pnlChart.Width)
+                    lx = e.X - _chartTooltipLabel.Width - 14;
+                if (ly < 0)
+                    ly = e.Y + 14;
+
+                _chartTooltipLabel.Location = new Point(lx, ly);
+                _chartTooltipLabel.Visible = true;
+                _chartTooltipLabel.BringToFront();
+            }
+            catch { /* Ignore transient pixel-to-value errors */ }
+        }
+
+        // ─────────────────────────────────────────────────────────
+        private void Chart_MouseLeave(object sender, EventArgs e)
+        {
+            _chartTooltipLabel.Visible = false;
+            _crosshairV.Visible = false;
+            _crosshairH.Visible = false;
+        }
+
 
         // ═══════════════════════════════════════════════════════
         // SEQUENCE WORKER  ← core logic lives here
