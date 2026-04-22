@@ -215,41 +215,46 @@ namespace ServoController
         // ═══════════════════════════════════════════════════════
         private void PlotPoint(double timeSec, int commanded, int actual)
         {
-
             actual = Math.Abs(actual / 10);
+
+            double maxNm = (double)nudMaxTorqueNm.Value;
+            bool useNm = maxNm > 0;
+
+            double cmdPlot = useNm ? commanded * maxNm / 100.0 : commanded;
+            double actPlot = useNm ? actual * maxNm / 100.0 : actual;
+            string yUnit = useNm ? "Torque (N·m)" : "Torque (%)";
+
             _chartData.Add((timeSec, commanded, actual));
 
             SafeInvoke(() =>
             {
-                _seriesCommanded.Points.AddXY(timeSec, commanded);
-                _seriesActual.Points.AddXY(timeSec, actual);
+                _chartArea.AxisY.Title = yUnit;
 
-                // Auto-scale Y nicely with 10% padding
-                int minVal = Math.Min(commanded, actual);
-                int maxVal = Math.Max(commanded, actual);
+                _seriesCommanded.Points.AddXY(timeSec, cmdPlot);
+                _seriesActual.Points.AddXY(timeSec, actPlot);
+
+                double minVal = Math.Min(cmdPlot, actPlot);
+                double maxVal = Math.Max(cmdPlot, actPlot);
 
                 if (_seriesCommanded.Points.Count > 1)
                 {
                     foreach (DataPoint p in _seriesCommanded.Points)
                     {
-                        minVal = Math.Min(minVal, (int)p.YValues[0]);
-                        maxVal = Math.Max(maxVal, (int)p.YValues[0]);
+                        minVal = Math.Min(minVal, p.YValues[0]);
+                        maxVal = Math.Max(maxVal, p.YValues[0]);
                     }
                     foreach (DataPoint p in _seriesActual.Points)
                     {
-                        minVal = Math.Min(minVal, (int)p.YValues[0]);
-                        maxVal = Math.Max(maxVal, (int)p.YValues[0]);
+                        minVal = Math.Min(minVal, p.YValues[0]);
+                        maxVal = Math.Max(maxVal, p.YValues[0]);
                     }
                 }
 
-                int padding = Math.Max(5, (maxVal - minVal) / 5);
+                double padding = Math.Max(0.01, (maxVal - minVal) * 0.1);
                 _chartArea.AxisY.Minimum = minVal - padding;
                 _chartArea.AxisY.Maximum = maxVal + padding;
-
-                _chart.Invalidate();
             });
         }
-
 
         // ═══════════════════════════════════════════════════════
         //  CHART MouseMove and MouseLeave Handlers
@@ -490,6 +495,7 @@ namespace ServoController
         {
             if (_serial != null && _serial.IsOpen)
             {
+                btnStop_Click(null, null);
                 _serial.Close();
                 _serial.Dispose();
                 _serial = null;
@@ -726,6 +732,7 @@ namespace ServoController
                         nudEnd.Value = settings.EndTorque;
                         nudStep.Value = settings.Step;
                         nudWait.Value = settings.Wait;
+                        nudMaxTorqueNm.Value = (decimal)settings.MaxTorque;
                     }
                 }
             }
@@ -742,7 +749,8 @@ namespace ServoController
                     StartTorque = nudStart.Value,
                     EndTorque = nudEnd.Value,
                     Step = nudStep.Value,
-                    Wait = nudWait.Value
+                    Wait = nudWait.Value,
+                    MaxTorque = (double)nudMaxTorqueNm.Value,
                 };
                 string path = Path.Combine(Application.UserAppDataPath, "settings.json");
                 Directory.CreateDirectory(Path.GetDirectoryName(path));

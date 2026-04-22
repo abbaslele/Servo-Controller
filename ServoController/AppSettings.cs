@@ -10,5 +10,6 @@ namespace ServoController
         public decimal EndTorque { get; set; } = 100;
         public decimal Step { get; set; } = 10;
         public decimal Wait { get; set; } = 1000;
+        public double MaxTorque { get; set; } = 7.16;
     }
 }
